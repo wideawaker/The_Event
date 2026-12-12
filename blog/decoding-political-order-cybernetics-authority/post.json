@@ -1,0 +1,24 @@
+{
+  "slug": "decoding-political-order-cybernetics-authority",
+  "book_title": "The Event",
+  "title": "Decoding Political Order: Cybernetics and the Philosophy of Authority",
+  "description": "Explore how political philosophy, cybernetics, and historical traditions like the Mandate of Heaven intersect to shape modern debates on authority and social order.",
+  "angle": "An analytical examination of how systems thinking and political history intersect in philosophical arguments about authority.",
+  "keywords": [
+    "political philosophy",
+    "cybernetics",
+    "systems thinking",
+    "political legitimacy",
+    "social order"
+  ],
+  "date_published": "2026-12-12",
+  "canonical_url": "https://wideawaker.github.io/The_Event/blog/decoding-political-order-cybernetics-authority/",
+  "image": {
+    "draft_file": "assets/decoding-political-order-cybernetics-authority.jpg",
+    "path": "assets/decoding-political-order-cybernetics-authority.jpg",
+    "alt": "Minimalist concrete pillars viewed from a low angle with a subtle digital grid overlay representing structural systems.",
+    "model": "gemini-3.1-flash-lite-image",
+    "model_url": "https://ai.google.dev/gemini-api/docs/image-generation",
+    "provider": "Google Gemini"
+  }
+}
