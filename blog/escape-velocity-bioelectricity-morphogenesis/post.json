@@ -1,0 +1,25 @@
+{
+  "slug": "escape-velocity-bioelectricity-morphogenesis",
+  "book_title": "Escape Velocity",
+  "title": "Escape Velocity: Decoding Bioelectricity and Collective Intelligence",
+  "description": "Explore how developmental bioelectricity, gap-junction communication, and cellular pattern memory shape living systems, while examining the boundaries of collective intelligence metaphors.",
+  "angle": "An analytical look at developmental bioelectricity and pattern memory, carefully distinguishing biological mechanisms from metaphorical human institutions.",
+  "keywords": [
+    "developmental bioelectricity",
+    "morphogenesis",
+    "gap-junction communication",
+    "pattern memory",
+    "collective intelligence",
+    "cellular communication"
+  ],
+  "date_published": "2026-12-12",
+  "canonical_url": "https://wideawaker.github.io/The_Event/blog/escape-velocity-bioelectricity-morphogenesis/",
+  "image": {
+    "draft_file": "assets/escape-velocity-bioelectricity-morphogenesis.jpg",
+    "path": "assets/escape-velocity-bioelectricity-morphogenesis.jpg",
+    "alt": "Microscopic view of cellular networks glowing with bioelectric currents representing morphogenesis.",
+    "model": "gemini-3.1-flash-lite-image",
+    "model_url": "https://ai.google.dev/gemini-api/docs/image-generation",
+    "provider": "Google Gemini"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "books": [
+    {
+      "slug": "escape-velocity",
+      "title": "Escape Velocity",
+      "subtitle": "Bioelectric Software, Morphogenetic Fields, and the Awakening of Collective Intelligence",
+      "description": "An exploration of developmental bioelectricity, cellular communication, morphogenesis, and the limits of applying biological ideas to human institutions.",
+      "topics": [
+        "developmental bioelectricity",
+        "morphogenesis",
+        "cellular communication",
+        "collective intelligence"
+      ],
+      "source_notes": "Public-facing book description: explores gap-junction communication, pattern formation, pattern memory, and research into collective intelligence in living systems. The hardware-and-software framing is an explanatory metaphor for physical cellular networks, not a literal computer inside tissue. Findings from model organisms are distinct from human clinical evidence; social applications are analogies, not biological laws."
+    },
+    {
+      "slug": "the-event",
+      "title": "The Event",
+      "subtitle": "The Sunset of the West, The Sunrise of the East, and the Return of Absolute Order",
+      "description": "A political-philosophy argument about authority and social order, drawing on cybernetics, political history, and religious-political traditions.",
+      "topics": [
+        "political philosophy",
+        "political legitimacy",
+        "cybernetics",
+        "systems thinking"
+      ],
+      "source_notes": "Public-facing book description: makes an argument about authority and social order, drawing on cybernetics, political history, Divine Right, and the Mandate of Heaven. Its systems language is an interpretive framework, not scientific proof that a particular form of government is necessary, effective, or desirable. Present political conclusions as arguments for critical discussion."
+    }
+  ]
+}
