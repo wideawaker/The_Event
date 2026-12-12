@@ -1,0 +1,275 @@
+:root {
+  color-scheme: light;
+  --ink: #172033;
+  --muted: #596579;
+  --paper: #f7f8fb;
+  --card: #ffffff;
+  --line: #e0e5ed;
+  --accent: #325f9c;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: #173d70;
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem max(1.25rem, calc((100% - 1100px) / 2));
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 0.94rem;
+  text-decoration: none;
+}
+
+nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+main {
+  width: min(1100px, calc(100% - 2.5rem));
+  margin: 0 auto;
+}
+
+.intro {
+  max-width: 760px;
+  padding: 5rem 0 3rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.8rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 800px;
+  margin-bottom: 1rem;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+h2 {
+  margin-bottom: 0.6rem;
+  font-size: 1.55rem;
+  line-height: 1.25;
+}
+
+h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lead {
+  color: #3e4c61;
+  font-size: 1.2rem;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 4rem;
+}
+
+.book-card {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.72fr) 1.28fr;
+  gap: 1.4rem;
+  align-items: center;
+  padding: 1.4rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  box-shadow: 0 8px 26px rgb(23 32 51 / 5%);
+}
+
+.cover-link {
+  display: block;
+}
+
+.book-card img {
+  display: block;
+  width: 100%;
+  max-height: 310px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0.2rem;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 1.03rem;
+  line-height: 1.5;
+}
+
+.book-copy > p:not(.eyebrow):not(.subtitle) {
+  color: var(--muted);
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.detail {
+  padding: 2rem 0 4rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin: 0 0 2rem;
+  text-decoration: none;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.62fr) 1.38fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+  max-width: 980px;
+}
+
+.detail-cover {
+  display: block;
+  width: 100%;
+  max-height: 620px;
+  object-fit: contain;
+  object-position: top center;
+  border-radius: 0.25rem;
+  box-shadow: 0 16px 38px rgb(23 32 51 / 16%);
+}
+
+.detail h1 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+}
+
+.byline {
+  margin-bottom: 2rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.detail h2 {
+  margin-top: 2rem;
+  font-size: 1.2rem;
+}
+
+.detail li {
+  margin-bottom: 0.35rem;
+}
+
+.site-footer {
+  align-items: flex-start;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.site-footer p {
+  max-width: 620px;
+  margin: 0;
+}
+
+@media (max-width: 780px) {
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .book-card {
+    grid-template-columns: minmax(115px, 0.65fr) 1.35fr;
+  }
+
+  .detail-grid {
+    grid-template-columns: minmax(130px, 0.62fr) 1.38fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  nav {
+    gap: 0.9rem;
+  }
+
+  .intro {
+    padding: 3.25rem 0 2rem;
+  }
+
+  .book-card {
+    grid-template-columns: 1fr;
+  }
+
+  .book-card img {
+    max-height: 360px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-cover {
+    width: min(75%, 300px);
+    max-height: 450px;
+    margin: 0 auto;
+  }
+
+  .site-footer {
+    flex-direction: column;
+  }
+}
