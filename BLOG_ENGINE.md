@@ -56,6 +56,24 @@ python .\publish\book-hub\tools\generate_blog.py image --slug reviewed-article-s
 
 For an existing complete draft, use `publish --slug reviewed-article-slug --deploy`. Deployment stages only the generated article page, post metadata, blog index, and associated image. It refuses to run if Git is missing, `publish/book-hub` is not the repository root, the upstream is missing or out of sync, staged changes already exist, or target public files have local changes. If push fails after the commit, the local commit remains and the error is reported.
 
+## Search Console text optimization
+
+The optional `optimize` command reads Search Console performance for one exact published page and asks Gemini to improve only its title, meta description, editorial angle, keywords, and article sections. It uses a read-only Search Console scope and a service-account JSON file; grant that service account access to the matching Search Console property and keep its credential file outside `publish/book-hub`. Set `GSC_PROPERTY` to the verified URL-prefix property or `sc-domain:` property, and `GSC_SERVICE_ACCOUNT_FILE` to the credential file path in the project-root `.env`. The API request uses the `query` dimension, exact canonical-page filter, web search type, and a 7–365 day window (default 90); it ends three days before today to avoid incomplete recent data.
+
+Optimization sends the original article text, image metadata, and query metrics to Gemini only when explicitly confirmed. Search terms are treated as untrusted input. The image prompt, alt text, image metadata, and both private and public image bytes are checked and locked; the optimizer does not call the image API. By default, it writes a timestamped candidate under `publish/blog-drafts/` without changing the public site:
+
+```powershell
+python .\publish\book-hub\tools\generate_blog.py optimize --slug escape-velocity-bioelectricity-morphogenesis --confirm-external
+```
+
+Review the candidate JSON before deploying it. Then deploy the reviewed candidate with no Search Console or Gemini calls:
+
+```powershell
+python .\publish\book-hub\tools\generate_blog.py deploy-optimized --file .\publish\blog-drafts\escape-velocity-bioelectricity-morphogenesis-optimized-YYYYMMDDTHHMMSSffffffZ.json
+```
+
+This update-only deployment rewrites the post page, its metadata, and the blog index, then stages only those three files. It does not copy, regenerate, or stage the image asset. The explicit `optimize --deploy` option is also available to run the optimization and deployment consecutively without the intermediate review step; it retains the same Git synchronization and image-integrity checks.
+
 ## Hosting and operational tradeoffs
 
 - **Vercel or Netlify:** set `publish/book-hub` as the site/project root and deploy the static files. Static hosting avoids function invocation limits and keeps LLM/image keys off the public site. Exact free-tier limits, terms, and availability change; verify current provider pricing before deployment.
@@ -71,4 +89,4 @@ Run the dependency-free focused tests:
 python -m unittest .\publish\book-hub\tools\test_generate_blog.py
 ```
 
-The tests cover external-call gating, bounded text-validation retries, Gemini image asset reuse, image-only recovery, deployment staging, slug safety, HTML escaping, canonical/social metadata, and JSON-LD serialization. No network request is made by the test suite.
+The tests cover external-call gating, bounded text-validation retries, mocked Search Console filtering and metrics, Gemini prompt constraints, immutable image bytes, text-only deployment staging, image reuse, slug safety, HTML escaping, canonical/social metadata, and JSON-LD serialization. No network request is made by the test suite.

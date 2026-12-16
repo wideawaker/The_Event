@@ -51,6 +51,19 @@ class BlogGeneratorTests(unittest.TestCase):
             )
         self.assertEqual(result, 1)
 
+    def test_optimize_requires_confirmation_before_external_calls(self):
+        error_output = io.StringIO()
+        with patch.object(generate_blog, "fetch_search_console_queries") as fetch_queries, contextlib.redirect_stderr(
+            error_output
+        ):
+            result = generate_blog.main(
+                ["optimize", "--slug", "a-useful-article"]
+            )
+
+        self.assertEqual(result, 1)
+        self.assertIn("--confirm-external", error_output.getvalue())
+        fetch_queries.assert_not_called()
+
     def test_only_reads_curated_notes_files(self):
         with self.assertRaises(ValueError):
             generate_blog.load_approved_source("manuscript/master_document.md")
@@ -613,6 +626,218 @@ class BlogGeneratorTests(unittest.TestCase):
                 self.assertEqual(public_image.read_bytes(), image_path.read_bytes())
                 git_check.assert_called_once()
                 commit_and_push.assert_called_once()
+            finally:
+                generate_blog.SITE_ROOT = original_site_root
+                generate_blog.PROJECT_ROOT = original_project_root
+                generate_blog.DRAFTS_ROOT = original_drafts_root
+                generate_blog.BLOG_ROOT = original_blog_root
+
+    def test_search_console_request_filters_the_exact_page_and_returns_metrics(self):
+        response = {
+            "rows": [
+                {
+                    "keys": ["bioelectricity"],
+                    "clicks": 4,
+                    "impressions": 120,
+                    "ctr": 0.01,
+                    "position": 11.25,
+                }
+            ]
+        }
+        endpoint = Mock()
+        endpoint.execute.return_value = response
+        analytics = Mock()
+        analytics.query.return_value = endpoint
+        service = Mock()
+        service.searchanalytics.return_value = analytics
+        build = Mock(return_value=service)
+        credentials = Mock()
+        credentials_module = types.ModuleType("google.oauth2.service_account")
+        credentials_module.Credentials = Mock()
+        credentials_module.Credentials.from_service_account_file.return_value = credentials
+        google_module = types.ModuleType("google")
+        google_module.__path__ = []
+        oauth_module = types.ModuleType("google.oauth2")
+        oauth_module.__path__ = []
+        auth_module = types.ModuleType("google.auth")
+        auth_module.__path__ = []
+        auth_exceptions = types.ModuleType("google.auth.exceptions")
+        auth_exceptions.GoogleAuthError = type("GoogleAuthError", (Exception,), {})
+        google_api_module = types.ModuleType("googleapiclient")
+        google_api_module.__path__ = []
+        discovery_module = types.ModuleType("googleapiclient.discovery")
+        discovery_module.build = build
+        errors_module = types.ModuleType("googleapiclient.errors")
+        errors_module.HttpError = type("HttpError", (Exception,), {})
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            credential_file = Path(temporary_directory) / "service-account.json"
+            credential_file.write_text("{}", encoding="utf-8")
+            environment = {
+                "GSC_PROPERTY": "sc-domain:example.com",
+                "GSC_SERVICE_ACCOUNT_FILE": str(credential_file),
+            }
+            modules = {
+                "google": google_module,
+                "google.oauth2": oauth_module,
+                "google.oauth2.service_account": credentials_module,
+                "google.auth": auth_module,
+                "google.auth.exceptions": auth_exceptions,
+                "googleapiclient": google_api_module,
+                "googleapiclient.discovery": discovery_module,
+                "googleapiclient.errors": errors_module,
+            }
+            with patch.object(generate_blog, "load_local_environment"), patch.dict(
+                os.environ, environment, clear=False
+            ), patch.dict(sys.modules, modules):
+                result = generate_blog.fetch_search_console_queries(
+                    "https://example.com/blog/a-useful-article/", days=30
+                )
+
+        request = analytics.query.call_args.kwargs
+        self.assertEqual(request["siteUrl"], "sc-domain:example.com")
+        self.assertEqual(request["body"]["dimensions"], ["query"])
+        self.assertEqual(
+            request["body"]["dimensionFilterGroups"][0]["filters"][0],
+            {
+                "dimension": "page",
+                "operator": "equals",
+                "expression": "https://example.com/blog/a-useful-article/",
+            },
+        )
+        self.assertEqual(result["queries"][0]["query"], "bioelectricity")
+        self.assertEqual(result["queries"][0]["average_position"], 11.25)
+        self.assertTrue(result["queries"][0]["underperforming"])
+
+    def test_optimizer_includes_query_metrics_and_preserves_image_metadata(self):
+        image_metadata = {
+            "draft_file": "assets/a-useful-article.jpg",
+            "path": "assets/a-useful-article.jpg",
+            "alt": self.article["image_alt"],
+        }
+        article = generate_blog.make_draft(
+            self.article, self.book, "https://example.com"
+        )
+        article["image"] = image_metadata
+        editable = {
+            "title": "A Better Article",
+            "description": "A more useful description.",
+            "angle": "A refined editorial perspective.",
+            "keywords": ["bioelectricity", "systems thinking", "book notes"],
+            "sections": self.article["sections"],
+        }
+        client = Mock()
+        client.models.generate_content.return_value.text = json.dumps(editable)
+        google_module = types.ModuleType("google")
+        google_module.__path__ = []
+        genai_module = types.ModuleType("google.genai")
+        genai_module.Client = Mock(return_value=client)
+        google_module.genai = genai_module
+        genai_types_module = types.ModuleType("google.genai.types")
+        genai_types_module.GenerateContentConfig = Mock(return_value="json-config")
+        genai_module.types = genai_types_module
+        genai_errors_module = types.ModuleType("google.genai.errors")
+        genai_errors_module.APIError = RuntimeError
+        search_data = {
+            "page": article["canonical_url"],
+            "queries": [{"query": "bioelectricity", "average_position": 11.25}],
+        }
+
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), patch.object(
+            generate_blog, "load_local_environment"
+        ), patch.dict(
+            sys.modules,
+            {
+                "google": google_module,
+                "google.genai": genai_module,
+                "google.genai.types": genai_types_module,
+                "google.genai.errors": genai_errors_module,
+            },
+        ), patch.object(generate_blog, "generate_image") as generate_image:
+            optimized = generate_blog.optimize_article_text(article, search_data)
+
+        prompt = client.models.generate_content.call_args.kwargs["contents"]
+        self.assertIn("bioelectricity", prompt)
+        self.assertIn("locked_image_metadata", prompt)
+        self.assertEqual(optimized["image"], image_metadata)
+        self.assertEqual(optimized["canonical_url"], article["canonical_url"])
+        generate_image.assert_not_called()
+
+    def test_text_only_deployment_stages_no_image_and_preserves_its_bytes(self):
+        original_site_root = generate_blog.SITE_ROOT
+        original_project_root = generate_blog.PROJECT_ROOT
+        original_drafts_root = generate_blog.DRAFTS_ROOT
+        original_blog_root = generate_blog.BLOG_ROOT
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            try:
+                root = Path(temporary_directory)
+                generate_blog.PROJECT_ROOT = root
+                generate_blog.SITE_ROOT = root / "publish" / "book-hub"
+                generate_blog.DRAFTS_ROOT = root / "publish" / "blog-drafts"
+                generate_blog.BLOG_ROOT = generate_blog.SITE_ROOT / "blog"
+                draft_assets = generate_blog.DRAFTS_ROOT / "assets"
+                public_assets = generate_blog.BLOG_ROOT / "assets"
+                draft_assets.mkdir(parents=True)
+                public_assets.mkdir(parents=True)
+
+                draft = generate_blog.make_draft(
+                    self.article, self.book, "https://example.com"
+                )
+                image_bytes = b"\xff\xd8\xfflocked-image"
+                image_name = draft["slug"] + ".jpg"
+                image_metadata = {
+                    "draft_file": "assets/" + image_name,
+                    "path": "assets/" + image_name,
+                    "alt": self.article["image_alt"],
+                    "model": "test-image-model",
+                    "model_url": "https://example.com/image-model",
+                    "provider": "Test",
+                }
+                draft["image"] = image_metadata
+                (draft_assets / image_name).write_bytes(image_bytes)
+                (public_assets / image_name).write_bytes(image_bytes)
+
+                post_metadata = {
+                    key: draft[key]
+                    for key in (
+                        "slug",
+                        "book_title",
+                        "title",
+                        "description",
+                        "angle",
+                        "keywords",
+                        "date_published",
+                        "canonical_url",
+                        "image",
+                    )
+                }
+                post_dir = generate_blog.BLOG_ROOT / draft["slug"]
+                post_dir.mkdir()
+                (post_dir / "post.json").write_text(
+                    json.dumps(post_metadata), encoding="utf-8"
+                )
+                optimized = dict(draft)
+                optimized["title"] = "A Better Article"
+
+                with patch.object(generate_blog, "require_git_repository") as git_check, patch.object(
+                    generate_blog, "commit_and_push"
+                ) as commit_and_push:
+                    generate_blog.deploy_optimized_draft(optimized, image_metadata)
+
+                expected_paths = [
+                    "blog/a-useful-article/index.html",
+                    "blog/a-useful-article/post.json",
+                    "blog/index.html",
+                ]
+                self.assertEqual((public_assets / image_name).read_bytes(), image_bytes)
+                git_check.assert_called_once_with(expected_paths)
+                commit_and_push.assert_called_once_with(
+                    "a-useful-article", expected_paths, operation="Optimize"
+                )
+                self.assertEqual(
+                    json.loads((post_dir / "post.json").read_text(encoding="utf-8"))["title"],
+                    "A Better Article",
+                )
             finally:
                 generate_blog.SITE_ROOT = original_site_root
                 generate_blog.PROJECT_ROOT = original_project_root

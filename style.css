@@ -294,6 +294,49 @@ h2 a {
   }
 }
 
+.cta-buy {
+  margin: 3rem 0;
+  padding: 2rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+}
+
+.cta-buy h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.cta-buy .text-link {
+  display: inline-block;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cta-buy .text-link:hover {
+  background: #173d70;
+  color: #ffffff;
+}
+
+.amazon-link {
+  margin-top: 1rem;
+  display: inline-block;
+  background: #f90;
+  color: #000;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.amazon-link:hover {
+  background: #e88000;
+}
+
 @media (max-width: 520px) {
   .site-header {
     align-items: flex-start;
