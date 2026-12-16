@@ -1202,13 +1202,17 @@ def publish_and_deploy(slug):
     commit_and_push(slug, public_paths)
 
 
-def generate_draft(book_slug, site_url, include_image, source_file=None, deploy=False):
+def generate_draft(book_slug, site_url, include_image, source_file=None, deploy=False, forced_slug=None):
     load_local_environment()
     if not os.environ.get("GEMINI_API_KEY"):
         raise RuntimeError("Set GEMINI_API_KEY in .env before generation")
     book = find_book(book_slug)
     approved_source = load_approved_source(source_file) if source_file else None
     article = generate_article(book, approved_source)
+    if forced_slug:
+        if not SLUG_PATTERN.fullmatch(forced_slug):
+            raise ValueError("Invalid forced slug: {}".format(forced_slug))
+        article["slug"] = forced_slug
     draft = make_draft(article, book, site_url)
     DRAFTS_ROOT.mkdir(parents=True, exist_ok=True)
     draft_path = DRAFTS_ROOT / (article["slug"] + ".json")
@@ -1394,11 +1398,14 @@ def main(argv=None):
             chapter = candidate.get("chapter")
             source_file = None
             notes_root = PROJECT_ROOT / manifest.get("notes_root", "manuscript/approved-blog-notes")
-            # Try to find a matching approved notes file for this chapter
+            # Try to find a matching approved notes file for this chapter (book-scoped first)
             if chapter is not None:
-                candidate_note = notes_root / f"chapter-{chapter:02d}-*.md"
                 import glob as _glob
-                matches = _glob.glob(str(candidate_note))
+                book_note = notes_root / book_slug / f"chapter-{chapter:02d}-*.md"
+                matches = sorted(_glob.glob(str(book_note)))
+                if not matches:
+                    candidate_note = notes_root / f"chapter-{chapter:02d}-*.md"
+                    matches = sorted(_glob.glob(str(candidate_note)))
                 if matches:
                     source_file = matches[0]
             draft_path = generate_draft(
@@ -1407,6 +1414,7 @@ def main(argv=None):
                 args.images,
                 source_file,
                 args.deploy,
+                forced_slug=candidate.get("suggested_slug"),
             )
             if args.deploy:
                 publish_and_deploy(draft_path.stem)
@@ -1417,6 +1425,7 @@ def main(argv=None):
                     chapter=chapter,
                     source_type="manifest_cycle",
                 )
+                save_blog_manifest(manifest)
             print(
                 f"Cycle candidate: {candidate['title']} (book={book_slug}, chapter={chapter}). "
                 f"Draft saved at {draft_path}."
