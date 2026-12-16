@@ -1,2 +1,8 @@
+.env
+.env.*
+!.env.example
 
-book-517518-eb2567f1fd26.json
+book-517518-*.json
+*.service-account.json
+
+__pycache__/

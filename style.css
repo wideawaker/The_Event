@@ -279,7 +279,56 @@ h2 a {
   margin: 0;
 }
 
+.article-card.featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.article-card.featured .article-image {
+  max-height: none;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 0.5rem;
+}
+
+.article-card.featured h2 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin-bottom: 0.75rem;
+}
+
+.pull-quote {
+  margin: 2rem 0;
+  padding: 1.5rem 2rem;
+  border-left: 4px solid var(--accent);
+  background: var(--paper);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.takeaway-list {
+  margin: 1.5rem 0;
+  padding-left: 1.25rem;
+  color: var(--ink);
+}
+
+.takeaway-list li {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
 @media (max-width: 780px) {
+  .article-card.featured {
+    grid-template-columns: 1fr;
+  }
+  .article-card.featured .article-image {
+    max-height: 360px;
+    object-fit: cover;
+  }
+}
   .book-grid {
     grid-template-columns: 1fr;
   }
@@ -335,6 +384,86 @@ h2 a {
 
 .amazon-link:hover {
   background: #e88000;
+}
+
+.about-author {
+  margin: 4rem 0;
+  padding: 3rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  max-width: 760px;
+}
+
+.about-author .about-heading {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+.about-author .about-body {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.voice-of-silence {
+  margin: 4rem 0;
+  padding: 3rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  max-width: 760px;
+}
+
+.voice-of-silence .about-heading {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.voice-of-silence .about-body {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.voice-of-silence .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.voice-of-silence .text-link:hover {
+  color: #173d70;
+}
+
+.site-footer p {
+  max-width: none;
+}
+
+.featured-blog {
+  margin: 4rem 0;
+  padding: 3rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  max-width: 760px;
+}
+
+.featured-blog .about-heading {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  color: var(--ink);
 }
 
 @media (max-width: 520px) {

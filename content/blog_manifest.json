@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "last_updated": "2026-12-16",
+  "cycle": {
+    "current_book": "escape-velocity",
+    "current_chapter": 1,
+    "direction": "forward"
+  },
+  "published_excerpts": [
+    {
+      "slug": "escape-velocity-bioelectricity-morphogenesis",
+      "book": "escape-velocity",
+      "source_chapter": null,
+      "source_type": "book_overview",
+      "published_at": "2026-12-12",
+      "status": "published"
+    },
+    {
+      "slug": "decoding-political-order-cybernetics-authority",
+      "book": "the-event",
+      "source_chapter": null,
+      "source_type": "book_overview",
+      "published_at": "2026-12-12",
+      "status": "published"
+    },
+    {
+      "slug": "the-phase-transition",
+      "book": "the-event-and-escape-velocity",
+      "source_chapter": null,
+      "source_type": "cross_book_synthesis",
+      "published_at": "2026-12-16",
+      "status": "published"
+    }
+  ],
+  "next_candidates": [
+    {
+      "book": "escape-velocity",
+      "chapter": 1,
+      "title": "Positional Information: The First Problem of Multicellularity",
+      "suggested_slug": "escape-velocity-positional-information",
+      "priority": 1
+    },
+    {
+      "book": "escape-velocity",
+      "chapter": 2,
+      "title": "Bioelectric Software: The Operating System of Life",
+      "suggested_slug": "escape-velocity-bioelectric-software",
+      "priority": 2
+    },
+    {
+      "book": "the-event",
+      "chapter": 1,
+      "title": "Civilizational Cycles and Western Material Overextension",
+      "suggested_slug": "the-event-civilizational-cycles",
+      "priority": 3
+    }
+  ],
+  "notes_root": "manuscript/approved-blog-notes"
+}

@@ -18,6 +18,7 @@ from pathlib import Path
 SITE_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = SITE_ROOT.parents[1]
 CATALOG = SITE_ROOT / "content" / "books.json"
+BLOG_MANIFEST = SITE_ROOT / "content" / "blog_manifest.json"
 DRAFTS_ROOT = PROJECT_ROOT / "publish" / "blog-drafts"
 BLOG_ROOT = SITE_ROOT / "blog"
 APPROVED_NOTES_ROOT = PROJECT_ROOT / "manuscript" / "approved-blog-notes"
@@ -39,6 +40,60 @@ def load_catalog():
     if not isinstance(books, list):
         raise ValueError("Book catalog must contain a books array")
     return books
+
+
+def load_blog_manifest():
+    """Load the blog cycle manifest tracking published excerpts and next candidates."""
+    if not BLOG_MANIFEST.is_file():
+        return {
+            "version": 1,
+            "cycle": {"current_book": None, "current_chapter": 1, "direction": "forward"},
+            "published_excerpts": [],
+            "next_candidates": [],
+            "notes_root": "manuscript/approved-blog-notes",
+        }
+    with BLOG_MANIFEST.open(encoding="utf-8") as manifest_file:
+        manifest = json.load(manifest_file)
+    return manifest
+
+
+def save_blog_manifest(manifest):
+    """Persist the blog cycle manifest."""
+    BLOG_MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+    with BLOG_MANIFEST.open("w", encoding="utf-8") as manifest_file:
+        json.dump(manifest, manifest_file, ensure_ascii=False, indent=2)
+        manifest_file.write("\n")
+
+
+def get_next_candidate(manifest):
+    """Return the highest-priority unpublised candidate from the manifest."""
+    published_slugs = {
+        entry.get("slug") for entry in manifest.get("published_excerpts", [])
+    }
+    candidates = manifest.get("next_candidates", [])
+    for candidate in candidates:
+        if candidate.get("suggested_slug") not in published_slugs:
+            return candidate
+    return None
+
+
+def mark_excerpt_published(manifest, slug, book, chapter=None, source_type=None):
+    """Record a newly published excerpt in the manifest."""
+    entry = {
+        "slug": slug,
+        "book": book,
+        "source_chapter": chapter,
+        "source_type": source_type or "generated",
+        "published_at": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
+        "status": "published",
+    }
+    manifest.setdefault("published_excerpts", []).append(entry)
+    # Advance cycle if this was the current candidate
+    cycle = manifest.setdefault("cycle", {})
+    current = cycle.get("current_chapter", 1)
+    cycle["current_chapter"] = current + 1
+    save_blog_manifest(manifest)
+    return entry
 
 
 def find_book(book_slug):
@@ -1241,6 +1296,23 @@ def main(argv=None):
         action="store_true",
         help="After text and image validation, publish, commit, and push the post",
     )
+    cycle_parser = commands.add_parser("cycle", help="Advance the blog cycle using the manifest")
+    cycle_parser.add_argument("--site-url", required=True, help="Public HTTPS site base URL")
+    cycle_parser.add_argument(
+        "--confirm-external",
+        action="store_true",
+        help="Confirm that the approved notes will be sent to the configured LLM provider",
+    )
+    cycle_parser.add_argument(
+        "--images",
+        action="store_true",
+        help="Generate and save an image with Gemini Nano Banana using the generated prompt",
+    )
+    cycle_parser.add_argument(
+        "--deploy",
+        action="store_true",
+        help="After text and image validation, publish, commit, and push the post",
+    )
     publish_parser = commands.add_parser("publish", help="Publish a human-reviewed local draft")
     publish_parser.add_argument("--slug", required=True, help="Reviewed draft slug")
     publish_parser.add_argument(
@@ -1307,6 +1379,48 @@ def main(argv=None):
             )
             if args.deploy:
                 publish_and_deploy(draft_path.stem)
+        elif args.command == "cycle":
+            validate_site_url(args.site_url)
+            if args.deploy and not args.images:
+                raise ValueError("--deploy requires --images so a verified visual asset is available")
+            if args.deploy:
+                require_git_repository(["blog"])
+            manifest = load_blog_manifest()
+            candidate = get_next_candidate(manifest)
+            if not candidate:
+                print("No unpublised candidates remain in the blog manifest.")
+                return 0
+            book_slug = candidate["book"]
+            chapter = candidate.get("chapter")
+            source_file = None
+            notes_root = PROJECT_ROOT / manifest.get("notes_root", "manuscript/approved-blog-notes")
+            # Try to find a matching approved notes file for this chapter
+            if chapter is not None:
+                candidate_note = notes_root / f"chapter-{chapter:02d}-*.md"
+                import glob as _glob
+                matches = _glob.glob(str(candidate_note))
+                if matches:
+                    source_file = matches[0]
+            draft_path = generate_draft(
+                book_slug,
+                args.site_url.rstrip("/"),
+                args.images,
+                source_file,
+                args.deploy,
+            )
+            if args.deploy:
+                publish_and_deploy(draft_path.stem)
+                mark_excerpt_published(
+                    manifest,
+                    draft_path.stem,
+                    book_slug,
+                    chapter=chapter,
+                    source_type="manifest_cycle",
+                )
+            print(
+                f"Cycle candidate: {candidate['title']} (book={book_slug}, chapter={chapter}). "
+                f"Draft saved at {draft_path}."
+            )
         elif args.command == "image":
             if args.deploy:
                 require_git_repository(["blog"])
