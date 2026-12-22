@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Recursive geometric pattern — circular structures and fractal organization expressing emergence of larger-scale intelligence">
+  <defs>
+    <radialGradient id="grad1" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#0b1021" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0a0a0f" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" fill="url(#grad1)"/>
+
+  <!-- Outer recursive ring -->
+  <circle cx="400" cy="400" r="340" fill="none" stroke="#14b8a6" stroke-width="2" opacity="0.35"/>
+  <circle cx="400" cy="400" r="340" fill="none" stroke="#22d3ee" stroke-width="1" opacity="0.15" stroke-dasharray="40 20"/>
+
+  <!-- Recursive circular nodes -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Level 1: Primary nodes -->
+    <circle cx="400" cy="400" r="60" stroke="#22d3ee" stroke-width="3" opacity="0.9"/>
+    <circle cx="400" cy="400" r="60" stroke="#b87333" stroke-width="2" opacity="0.6" transform="rotate(45 400 400)"/>
+
+    <!-- Level 2: Secondary ring (6 nodes) -->
+    <g>
+      <circle cx="400" cy="140" r="28" stroke="#14b8a6" stroke-width="2" opacity="0.8"/>
+      <circle cx="604" cy="280" r="28" stroke="#14b8a6" stroke-width="2" opacity="0.8"/>
+      <circle cx="604" cy="520" r="28" stroke="#14b8a6" stroke-width="2" opacity="0.8"/>
+      <circle cx="400" cy="660" r="28" stroke="#14b8a6" stroke-width="2" opacity="0.8"/>
+      <circle cx="196" cy="520" r="28" stroke="#14b8a6" stroke-width="2" opacity="0.8"/>
+      <circle cx="196" cy="280" r="28" stroke="#14b8a6" stroke-width="2" opacity="0.8"/>
+    </g>
+
+    <!-- Level 3: Tertiary ring (12 nodes) -->
+    <g>
+      <circle cx="400" cy="60" r="14" stroke="#22d3ee" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="520" cy="100" r="14" stroke="#22d3ee" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="640" cy="200" r="14" stroke="#22d3ee" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="680" cy="320" r="14" stroke="#22d3ee" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="640" cy="440" r="14" stroke="#22d3ee" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="520" cy="540" r="14" stroke="#22d3ee" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="400" cy="580" r="14" stroke="#22d3ee" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="280" cy="540" r="14" stroke="#22d3ee" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="160" cy="440" r="14" stroke="#22d3ee" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="120" cy="320" r="14" stroke="#22d3ee" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="160" cy="200" r="14" stroke="#22d3ee" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="280" cy="100" r="14" stroke="#22d3ee" stroke-width="1.5" opacity="0.7"/>
+    </g>
+
+    <!-- Recursive connections -->
+    <line x1="400" y1="340" x2="400" y2="168" stroke="#22d3ee" stroke-width="1.5" opacity="0.4"/>
+    <line x1="460" y1="340" x2="576" y2="252" stroke="#22d3ee" stroke-width="1.5" opacity="0.4"/>
+    <line x1="460" y1="460" x2="576" y2="548" stroke="#22d3ee" stroke-width="1.5" opacity="0.4"/>
+    <line x1="400" y1="460" x2="400" y2="632" stroke="#22d3ee" stroke-width="1.5" opacity="0.4"/>
+    <line x1="340" y1="460" x2="224" y2="548" stroke="#22d3ee" stroke-width="1.5" opacity="0.4"/>
+    <line x1="340" y1="340" x2="224" y2="252" stroke="#22d3ee" stroke-width="1.5" opacity="0.4"/>
+
+    <!-- Copper accent connections -->
+    <line x1="400" y1="340" x2="400" y2="168" stroke="#b87333" stroke-width="1" opacity="0.3" stroke-dasharray="8 4"/>
+    <line x1="460" y1="460" x2="576" y2="548" stroke="#b87333" stroke-width="1" opacity="0.3" stroke-dasharray="8 4"/>
+    <line x1="340" y1="340" x2="224" y2="252" stroke="#b87333" stroke-width="1" opacity="0.3" stroke-dasharray="8 4"/>
+  </g>
+
+  <!-- Central focal point -->
+  <circle cx="400" cy="400" r="8" fill="#22d3ee" filter="url(#glow)"/>
+  <circle cx="400" cy="400" r="4" fill="#ffffff" filter="url(#glow)"/>
+
+  <!-- Subtle fractal branching from center -->
+  <g stroke="#14b8a6" stroke-width="1" opacity="0.25" fill="none">
+    <path d="M 400 400 L 400 60 Q 400 20 380 40" stroke-linecap="round"/>
+    <path d="M 400 400 L 640 200 Q 680 200 700 220" stroke-linecap="round"/>
+    <path d="M 400 400 L 640 440 Q 700 460 720 440" stroke-linecap="round"/>
+    <path d="M 400 400 L 400 580 Q 400 620 380 600" stroke-linecap="round"/>
+    <path d="M 400 400 L 160 440 Q 120 460 100 440" stroke-linecap="round"/>
+    <path d="M 400 400 L 160 200 Q 120 200 100 220" stroke-linecap="round"/>
+  </g>
+</svg>
