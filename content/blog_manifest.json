@@ -30,6 +30,14 @@
       "source_type": "cross_book_synthesis",
       "published_at": "2026-12-16",
       "status": "published"
+    },
+    {
+      "slug": "escape-velocity-volume-2",
+      "book": "escape-velocity-v2",
+      "source_chapter": null,
+      "source_type": "book_announcement",
+      "published_at": "2026-12-22",
+      "status": "published"
     }
   ],
   "next_candidates": [
