@@ -756,12 +756,12 @@ blockquote {
 /* ── Hero ───────────────────────────────────────────────────────────────── */
 .hero {
   position: relative;
-  min-height: 65vh;
+  min-height: 45vh;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: var(--space-10) 1rem;
+  padding: var(--space-6) 1rem;
   overflow: hidden;
 }
 
@@ -777,13 +777,13 @@ blockquote {
 .hero h1 {
   font-size: clamp(2rem, 6vw, 3.5rem);
   line-height: 1.1;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   max-width: 100%;
 }
 
 .hero .lead {
   font-size: clamp(1rem, 2vw, 1.25rem);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   max-width: 100%;
   margin-left: auto;
   margin-right: auto;
@@ -794,6 +794,7 @@ blockquote {
   gap: 1rem;
   justify-content: center;
   flex-wrap: wrap;
+  margin-bottom: 1rem;
 }
 
 .hero-visual {
