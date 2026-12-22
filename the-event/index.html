@@ -4,28 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The Event by Ashton Moses is a political-philosophy argument about authority and social order, using cybernetics and religious-political traditions.">
-  <meta name="theme-color" content="#111827">
+  <meta name="theme-color" content="#0a0a0f">
   <title>THE EVENT | Ashton Moses</title>
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <script src="../js/three.min.js" defer></script>
+  <script src="../js/environment-base.js" defer></script>
+  <script src="../js/environment-the-event.js" defer></script>
+  <script src="../js/interactions.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="wordmark" href="../" aria-label="Ashton Moses, home">Ashton Moses</a>
-    <nav aria-label="Main navigation">
-      <a href="../">Books</a>
-      <a href="./" aria-current="page">The Event</a>
-      <a href="../escape-velocity/">Escape Velocity: Volume 1</a>
-      <a href="../escape-velocity-v2/">Escape Velocity: Volume 2</a>
-      <a href="../blog/">Blog</a>
-    </nav>
+    <div class="container">
+      <a class="wordmark" href="../" aria-label="Ashton Moses, home">Ashton Moses</a>
+      <nav aria-label="Main navigation">
+        <a href="../">Books</a>
+        <a href="./" aria-current="page">The Event</a>
+        <a href="../escape-velocity/">Escape Velocity: Volume 1</a>
+        <a href="../escape-velocity-v2/">Escape Velocity: Volume 2</a>
+        <a href="../blog/">Blog</a>
+      </nav>
+    </div>
   </header>
+
+  <!-- Publication visual environment -->
+  <section class="pub-environment" aria-label="The Event visual environment">
+    <div class="pub-environment-fallback" id="env-fallback"></div>
+    <canvas id="env-canvas" aria-hidden="true"></canvas>
+  </section>
 
   <main class="detail">
     <a class="back-link" href="../">← All books</a>
-    <section class="detail-grid">
-      <img class="detail-cover" src="../assets/the-event-cover.jpg" alt="Cover of The Event by Ashton Moses">
+    <section class="detail-grid reveal-on-scroll">
+      <img class="detail-cover" src="../assets/the-event-cover.jpg" alt="Cover of The Event by Ashton Moses" loading="eager">
       <div>
-        <p class="eyebrow">POLITICAL PHILOSOPHY &amp; SYSTEMS THINKING</p>
+        <p class="eyebrow eyebrow-warm">POLITICAL PHILOSOPHY &amp; SYSTEMS THINKING</p>
         <h1>THE EVENT</h1>
         <p class="subtitle">The Sunset of the West, The Sunrise of the East, and the Return of Absolute Order</p>
         <p class="byline">By Ashton Moses</p>
@@ -47,22 +59,24 @@
           <p class="hook">Blurb:</p>
           <blockquote class="hook-quote">"A systems-thinking take on authority, legitimacy, and the quiet return of order. THE EVENT by Ashton Moses—now on Amazon Kindle and Paperback."</blockquote>
           <div class="hook-buttons">
-            <a class="text-link" href="https://www.amazon.com/dp/B0HV1X18G2" target="_blank" rel="noopener noreferrer">Read on Amazon <span aria-hidden="true">→</span></a>
+            <a class="text-link text-link-accent" href="https://www.amazon.com/dp/B0HV1X18G2" target="_blank" rel="noopener noreferrer">Read on Amazon <span aria-hidden="true">→</span></a>
             <a class="text-link" href="../" aria-label="All books by Ashton Moses">Back to books <span aria-hidden="true">→</span></a>
           </div>
         </section>
       </div>
     </section>
 
-    <section class="cta-buy">
+    <section class="cta-buy reveal-on-scroll">
       <h2>Get the book</h2>
-      <a class="text-link" href="https://www.amazon.com/dp/B0HV1X18G2" target="_blank" rel="noopener noreferrer">Get THE EVENT on Amazon (Kindle &amp; Paperback) <span aria-hidden="true">→</span></a>
+      <a class="btn btn-warm" href="https://www.amazon.com/dp/B0HV1X18G2" target="_blank" rel="noopener noreferrer">Get THE EVENT on Amazon (Kindle &amp; Paperback) <span aria-hidden="true">→</span></a>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p><a href="../">Books by Ashton Moses</a></p>
-    <p>Historical comparisons and political conclusions are presented as arguments for critical discussion.</p>
+    <div class="container">
+      <p><a href="../">Books by Ashton Moses</a></p>
+      <p>Historical comparisons and political conclusions are presented as arguments for critical discussion.</p>
+    </div>
   </footer>
 </body>
 </html>

@@ -2,22 +2,57 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://wideawaker.github.io/The_Event/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://wideawaker.github.io/The_Event/blog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://wideawaker.github.io/The_Event/the-event/</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://wideawaker.github.io/The_Event/escape-velocity/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wideawaker.github.io/The_Event/the-event/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://wideawaker.github.io/The_Event/escape-velocity-v2/</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wideawaker.github.io/The_Event/author.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wideawaker.github.io/The_Event/blog/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wideawaker.github.io/The_Event/blog/the-phase-transition/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wideawaker.github.io/The_Event/blog/escape-velocity-bioelectricity-morphogenesis/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wideawaker.github.io/The_Event/blog/escape-velocity-volume-2/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wideawaker.github.io/The_Event/blog/synthesis-ouroboros-to-planetary-mind/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wideawaker.github.io/The_Event/blog/decoding-political-order-cybernetics-authority/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>
