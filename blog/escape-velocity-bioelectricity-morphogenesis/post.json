@@ -1,25 +1,28 @@
 {
   "slug": "escape-velocity-bioelectricity-morphogenesis",
-  "book_title": "Escape Velocity",
-  "title": "Escape Velocity: Decoding Bioelectricity and Collective Intelligence",
-  "description": "Explore how developmental bioelectricity, gap-junction communication, and cellular pattern memory shape living systems, while examining the boundaries of collective intelligence metaphors.",
-  "angle": "An analytical look at developmental bioelectricity and pattern memory, carefully distinguishing biological mechanisms from metaphorical human institutions.",
+  "book_title": "Escape Velocity: Volume 1",
+  "title": "Escape Velocity Volume 1: Cells in Morphogenic Fields",
+  "description": "Escape Velocity Volume 1 by Ashton Moses — how non-neural bioelectric networks store anatomical memory, morphogenesis as goal-directed coordination, and collective intelligence at the cellular scale.",
+  "angle": "A refreshed reading of Escape Velocity Volume 1 through morphogenic fields, cellular pattern memory, and the careful boundary between empirical biology and explanatory analogy.",
   "keywords": [
+    "Escape Velocity Volume 1",
     "developmental bioelectricity",
     "morphogenesis",
+    "morphogenic fields",
     "gap-junction communication",
     "pattern memory",
-    "collective intelligence",
-    "cellular communication"
+    "cellular intelligence",
+    "Ashton Moses"
   ],
-  "date_published": "2026-12-12",
+  "date_published": "2026-12-22",
   "canonical_url": "https://wideawaker.github.io/The_Event/blog/escape-velocity-bioelectricity-morphogenesis/",
   "image": {
-    "draft_file": "assets/escape-velocity-bioelectricity-morphogenesis.jpg",
-    "path": "assets/escape-velocity-bioelectricity-morphogenesis.jpg",
-    "alt": "Microscopic view of cellular networks glowing with bioelectric currents representing morphogenesis.",
+    "draft_file": "assets/escape-velocity-v1-morphogenic.jpg",
+    "path": "assets/escape-velocity-v1-morphogenic.jpg",
+    "alt": "Cells suspended in glowing morphogenic fields — developmental bioelectricity, biological software/hardware metaphor.",
     "model": "gemini-3.1-flash-lite-image",
     "model_url": "https://ai.google.dev/gemini-api/docs/image-generation",
     "provider": "Google Gemini"
-  }
+  },
+  "author": "Ashton Moses"
 }

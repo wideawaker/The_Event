@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f8fb"/>
+  <circle cx="300" cy="315" r="40" fill="#325f9c" opacity="0.8"/>
+  <circle cx="900" cy="315" r="40" fill="#325f9c" opacity="0.8"/>
+  <circle cx="600" cy="200" r="40" fill="#325f9c" opacity="0.8"/>
+  <circle cx="600" cy="430" r="40" fill="#325f9c" opacity="0.8"/>
+  <line x1="300" y1="315" x2="600" y2="200" stroke="#325f9c" stroke-width="3" opacity="0.6"/>
+  <line x1="300" y1="315" x2="600" y2="430" stroke="#325f9c" stroke-width="3" opacity="0.6"/>
+  <line x1="900" y1="315" x2="600" y2="200" stroke="#325f9c" stroke-width="3" opacity="0.6"/>
+  <line x1="900" y1="315" x2="600" y2="430" stroke="#325f9c" stroke-width="3" opacity="0.6"/>
+  <text x="600" y="580" font-family="Inter, sans-serif" font-size="24" fill="#596579" text-anchor="middle">Cells &amp; morphogenic fields — developmental bioelectricity</text>
+</svg>

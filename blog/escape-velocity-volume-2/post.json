@@ -1,21 +1,28 @@
 {
   "slug": "escape-velocity-volume-2",
   "book_title": "Escape Velocity: Volume 2",
-  "title": "Escape Velocity: Volume 2 — New Release",
-  "description": "The continuation of the Escape Velocity series: consciousness, collective intelligence, and civilisation-scale repair by Ashton Moses.",
-  "angle": "An announcement and overview of Escape Velocity: Volume 2, the new release that continues and expands the series begun in Volume 1.",
+  "title": "Escape Velocity Volume 2: Interconnected Earth and Planetary Intelligence",
+  "description": "Escape Velocity Volume 2 by Ashton Moses — scaling collective intelligence from cells to cities and planetary networks, consciousness as an interconnected feedback system, and the conditions for civilizational self-repair.",
+  "angle": "A refreshed reading of Escape Velocity Volume 2 through planetary collective intelligence, consciousness as interconnected feedback, and the conditions under which human civilization achieves self-repair.",
   "keywords": [
-    "escape velocity",
-    "volume 2",
+    "Escape Velocity Volume 2",
+    "planetary collective intelligence",
+    "interconnected Earth",
     "consciousness",
-    "bioelectricity",
-    "collective intelligence",
-    "civilisation",
+    "civilisation-scale repair",
+    "self-repair",
     "Ashton Moses",
-    "new release"
+    "morphogenic principles"
   ],
   "date_published": "2026-12-22",
   "author": "Ashton Moses",
   "canonical_url": "https://wideawaker.github.io/The_Event/blog/escape-velocity-volume-2/",
-  "image": null
+  "image": {
+    "draft_file": "assets/escape-velocity-v2-interconnected.jpg",
+    "path": "assets/escape-velocity-v2-interconnected.jpg",
+    "alt": "Earth wrapped in a luminous web of interconnected civilization nodes — planetary collective intelligence and self-repair.",
+    "model": "gemini-3.1-flash-lite-image",
+    "model_url": "https://ai.google.dev/gemini-api/docs/image-generation",
+    "provider": "Google Gemini"
+  }
 }
