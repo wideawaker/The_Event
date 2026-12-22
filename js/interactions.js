@@ -155,22 +155,37 @@
     if (!toggle || !menu) return;
 
     const lines = toggle.querySelectorAll('.nav-toggle-line');
+    if (!menu.id) menu.id = 'site-navigation';
+    toggle.setAttribute('aria-controls', menu.id);
+
+    function setMenuOpen(isOpen) {
+      menu.classList.toggle('open', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      lines.forEach((line) => line.classList.toggle('open', isOpen));
+    }
 
     toggle.addEventListener('click', () => {
-      const isOpen = menu.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', isOpen);
-      lines.forEach((line, i) => {
-        line.classList.toggle('open', isOpen);
+      setMenuOpen(!menu.classList.contains('open'));
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        setMenuOpen(false);
       });
     });
 
-    // Close menu when clicking a link
-    menu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        menu.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        lines.forEach((line) => line.classList.remove('open'));
-      });
+    document.addEventListener('click', (event) => {
+      if (!menu.contains(event.target) && !toggle.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.classList.contains('open')) {
+        setMenuOpen(false);
+        toggle.focus();
+      }
     });
   }
 

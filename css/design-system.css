@@ -709,7 +709,7 @@ blockquote {
     display: flex;
   }
 
-  .nav-menu {
+  .site-header nav.nav-menu {
     position: absolute;
     top: 100%;
     left: 0;
@@ -724,13 +724,13 @@ blockquote {
     border-bottom: 1px solid var(--border);
   }
 
-  .nav-menu.open {
+  .site-header nav.nav-menu.open {
     display: flex;
   }
 
-  .nav-menu a {
+  .site-header nav.nav-menu a {
     display: block;
-    padding: 0.75rem 1rem;
+    padding: 0.5rem 0.75rem;
     font-size: 1rem;
     border-bottom: 1px solid rgba(148, 163, 184, 0.1);
   }
