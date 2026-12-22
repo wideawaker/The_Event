@@ -148,6 +148,32 @@
     });
   }
 
+  // ── Mobile navigation toggle ──────────────────────────────────────────
+  function initMobileNav() {
+    const toggle = document.querySelector('.nav-toggle');
+    const menu = document.querySelector('.nav-menu');
+    if (!toggle || !menu) return;
+
+    const lines = toggle.querySelectorAll('.nav-toggle-line');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen);
+      lines.forEach((line, i) => {
+        line.classList.toggle('open', isOpen);
+      });
+    });
+
+    // Close menu when clicking a link
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        lines.forEach((line) => line.classList.remove('open'));
+      });
+    });
+  }
+
   // ── Page transitions between publications ─────────────────────────────
   function initPageTransitions() {
     const transitionOverlay = document.createElement('div');
@@ -191,6 +217,7 @@
     initScrollSpy();
     initParallax();
     initButtonRipple();
+    initMobileNav();
     initPageTransitions();
   }
 

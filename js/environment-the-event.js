@@ -29,12 +29,12 @@
       });
 
       this.config = {
-        nodeCount: this.reducedMotion ? 16 : 36,
-        connectionDistance: 2.8,
+        nodeCount: this.isMobile ? 16 : (this.reducedMotion ? 16 : 36),
+        connectionDistance: this.isMobile ? 2.2 : 2.8,
         baseColor: 0xb87333, // antique copper
         accentColor: 0xd9a06b, // copper soft
         speed: this.reducedMotion ? 0.3 : 0.6,
-        waveSpeed: 1.0,
+        waveSpeed: this.isMobile ? 0.6 : 1.0,
         distortionAmount: 0.0,
         coherence: 0.5, // 0 = fragmented, 1 = coherent
         coherenceTarget: 0.5,

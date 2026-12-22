@@ -29,12 +29,12 @@
       });
 
       this.config = {
-        nodeCount: this.reducedMotion ? 24 : 52,
-        connectionDistance: 3.0,
+        nodeCount: this.isMobile ? 24 : (this.reducedMotion ? 24 : 52),
+        connectionDistance: this.isMobile ? 2.4 : 3.0,
         baseColor: 0x14b8a6, // luminous teal
         accentColor: 0x22d3ee, // electric cyan
         speed: this.reducedMotion ? 0.3 : 0.6,
-        recursionDepth: 3,
+        recursionDepth: this.isMobile ? 2 : 3,
         feedbackLoopChance: 0.15,
         coherence: 0.6,
       };

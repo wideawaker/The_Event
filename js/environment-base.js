@@ -13,6 +13,7 @@
       this.canvasId = canvasId;
       this.fallbackId = fallbackId;
       this.reducedMotion = reducedMotion;
+      this.isMobile = window.innerWidth <= 780;
       this.speed = reducedMotion ? 0.3 : 0.6;
 
       this.scene = null;
@@ -22,6 +23,7 @@
       this.time = 0;
       this.animationId = null;
       this.isInitialized = false;
+      this.visibilityPaused = false;
 
       this.canvas = document.getElementById(canvasId);
       this.fallback = document.getElementById(fallbackId);
@@ -71,7 +73,7 @@
         powerPreference: 'high-performance',
       });
       this.renderer.setSize(window.innerWidth, window.innerHeight);
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, this.isMobile ? 1.5 : 2));
       this.renderer.toneMapping = THREE.ReinhardToneMapping;
       this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -84,6 +86,11 @@
       // Hide fallback, show canvas
       this.fallback.style.opacity = '0';
       this.canvas.style.opacity = '1';
+
+      // Pause animation when page is hidden (battery optimization)
+      document.addEventListener('visibilitychange', () => {
+        this.visibilityPaused = document.hidden;
+      });
 
       this.animate();
       window.addEventListener('resize', () => this.onWindowResize());
@@ -121,8 +128,10 @@
       if (!this.isInitialized) return;
       this.animationId = requestAnimationFrame(() => this.animate());
 
-      this.time += this.clock.getDelta() * this.speed;
-      this.updateContent(this.time);
+      if (!this.visibilityPaused) {
+        this.time += this.clock.getDelta() * this.speed;
+        this.updateContent(this.time);
+      }
 
       this.renderer.render(this.scene, this.camera);
     }

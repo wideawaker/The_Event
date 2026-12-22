@@ -28,8 +28,8 @@
       });
 
       this.config = {
-        nodeCount: this.reducedMotion ? 20 : 42,
-        connectionDistance: 2.2,
+        nodeCount: this.isMobile ? 20 : (this.reducedMotion ? 20 : 42),
+        connectionDistance: this.isMobile ? 1.8 : 2.2,
         baseColor: 0x22d3ee, // electric cyan
         accentColor: 0x14b8a6, // luminous teal
         speed: this.reducedMotion ? 0.3 : 0.6,
