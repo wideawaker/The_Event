@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="A luminous threshold opens beyond a field of scattered points, framed by three interlocking rings in copper, teal and cyan — an invitation to reimagine human potential.">
+  <defs>
+    <radialGradient id="bg" cx="58%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#241827"/>
+      <stop offset="48%" stop-color="#121626"/>
+      <stop offset="100%" stop-color="#08080d"/>
+    </radialGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5e6cf" stop-opacity="0.96"/>
+      <stop offset="45%" stop-color="#d9a06b" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#b87333" stop-opacity="0.32"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f0c48f" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#d9a06b" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#d9a06b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="42%" stop-color="#22d3ee" stop-opacity="0.5"/>
+      <stop offset="58%" stop-color="#d9a06b" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#d9a06b" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="soft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Distant scattered points: the quiet unease before the question is named -->
+  <g fill="#94a3b8">
+    <circle cx="120" cy="140" r="2" opacity="0.45"/>
+    <circle cx="205" cy="470" r="1.6" opacity="0.35"/>
+    <circle cx="310" cy="105" r="2.2" opacity="0.5"/>
+    <circle cx="380" cy="520" r="1.8" opacity="0.32"/>
+    <circle cx="95" cy="330" r="1.4" opacity="0.4"/>
+    <circle cx="255" cy="260" r="1.5" opacity="0.28"/>
+    <circle cx="460" cy="170" r="1.8" opacity="0.35"/>
+    <circle cx="500" cy="560" r="1.5" opacity="0.3"/>
+  </g>
+
+  <!-- Three interlocking dimensions of the complete human being -->
+  <g fill="none" filter="url(#glow)">
+    <circle cx="820" cy="315" r="245" stroke="#b87333" stroke-width="2" opacity="0.38"/>
+    <circle cx="760" cy="315" r="245" stroke="#22d3ee" stroke-width="1.6" opacity="0.3"/>
+    <circle cx="880" cy="315" r="245" stroke="#14b8a6" stroke-width="1.6" opacity="0.3"/>
+  </g>
+
+  <!-- The threshold -->
+  <ellipse cx="800" cy="360" rx="230" ry="210" fill="url(#halo)" filter="url(#soft)"/>
+  <path d="M 706 470 L 706 250 A 94 94 0 0 1 894 250 L 894 470 Z" fill="#0a0a0f" stroke="#d9a06b" stroke-width="2" opacity="0.75"/>
+  <path d="M 730 470 L 730 252 A 70 70 0 0 1 870 252 L 870 470 Z" fill="url(#door)" opacity="0.86" filter="url(#glow)"/>
+  <rect x="706" y="462" width="188" height="8" rx="4" fill="#d9a06b" opacity="0.7"/>
+
+  <!-- A small figure at the threshold, facing the opening -->
+  <g fill="#0a0a0f" opacity="0.9">
+    <circle cx="800" cy="408" r="9"/>
+    <path d="M 786 462 C 786 436 790 424 800 420 C 810 424 814 436 814 462 Z"/>
+  </g>
+
+  <!-- The path from the scattered field into the opening -->
+  <path d="M 0 590 L 520 482 L 770 466 L 1200 500" fill="none" stroke="url(#floor)" stroke-width="2" opacity="0.85"/>
+  <path d="M 90 566 L 510 474 L 742 461" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="3 14" opacity="0.55"/>
+  <g fill="none" stroke="#d9a06b" stroke-width="1" opacity="0.32">
+    <path d="M 560 480 L 590 440"/>
+    <path d="M 640 472 L 668 434"/>
+    <path d="M 716 468 L 738 436"/>
+  </g>
+
+  <!-- Horizon rule -->
+  <line x1="70" y1="540" x2="520" y2="540" stroke="#22d3ee" stroke-width="1" opacity="0.16"/>
+  <line x1="1080" y1="120" x2="1130" y2="120" stroke="#d9a06b" stroke-width="1" opacity="0.4"/>
+  <line x1="1105" y1="95" x2="1105" y2="145" stroke="#d9a06b" stroke-width="1" opacity="0.4"/>
+</svg>

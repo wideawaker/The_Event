@@ -45,6 +45,8 @@
   --pub-ev1-accent: #22d3ee;
   --pub-ev2-bg: #080a12;
   --pub-ev2-accent: #14b8a6;
+  --pub-hwcb-bg: #0f0c14;
+  --pub-hwcb-accent: #d9a06b;
 
   /* Typography */
   --font-serif: "Playfair Display", Georgia, serif;
@@ -656,6 +658,18 @@ blockquote {
   font-weight: 700;
   color: var(--text);
   letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+  .site-header nav,
+  .nav-menu {
+    gap: 1rem;
+  }
+
+  .site-header nav a {
+    font-size: 0.82rem;
+  }
 }
 
 .site-header nav {
@@ -1239,4 +1253,332 @@ blockquote {
 
 body.page-transitioning {
   overflow: hidden;
+}
+
+/* ── The Human We Could Become: featured book band ───────────────────────── */
+.featured-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(210px, 300px) minmax(0, 1.35fr);
+  gap: clamp(1.75rem, 4.5vw, 3.75rem);
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  margin: var(--space-10) 0 var(--space-16);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(217, 160, 107, 0.18), transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(34, 211, 238, 0.08), transparent 50%),
+    linear-gradient(135deg, #17101a 0%, var(--surface) 58%, #0d111d 100%);
+  border: 1px solid rgba(217, 160, 107, 0.42);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.featured-book::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.featured-book-cover-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.featured-book-cover {
+  width: 100%;
+  max-width: 288px;
+  height: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-xl);
+  transition: transform var(--transition-slow);
+}
+
+.featured-book:hover .featured-book-cover {
+  transform: translateY(-4px) rotate(-0.4deg);
+}
+
+.featured-book-body {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.featured-book h3 {
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.featured-book .subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  color: var(--copper-soft);
+  margin-bottom: 1rem;
+}
+
+.featured-book .lead {
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+.featured-book p {
+  font-size: 0.98rem;
+}
+
+.featured-book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.featured-book-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.free-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid rgba(217, 160, 107, 0.55);
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--copper-soft);
+  white-space: nowrap;
+}
+
+/* ── The Human We Could Become: book page ────────────────────────────────── */
+.detail-cover.detail-cover-featured {
+  max-height: 520px;
+}
+
+.btn-lg {
+  padding: 1.05rem 2rem;
+  font-size: 1.02rem;
+  letter-spacing: 0.04em;
+}
+
+.book-cta {
+  background:
+    radial-gradient(circle at 8% 20%, rgba(217, 160, 107, 0.14), transparent 48%),
+    var(--surface);
+  border-color: rgba(217, 160, 107, 0.38);
+}
+
+.book-cta .eyebrow {
+  margin-bottom: 0.4rem;
+}
+
+.book-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.book-cta-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.amazon-optional {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--border);
+}
+
+.amazon-optional h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.amazon-optional p {
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+.amazon-editions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin: 0.9rem 0 0;
+}
+
+.amazon-edition {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+a.amazon-edition:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-warm);
+}
+
+.amazon-edition strong {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.amazon-edition span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.amazon-edition.is-pending {
+  opacity: 0.62;
+}
+
+.book-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-5);
+  margin: var(--space-6) 0 var(--space-8);
+}
+
+.book-part {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.book-part .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.book-part h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.6rem;
+}
+
+.book-part ul {
+  margin-bottom: 0;
+  padding-left: 1.1rem;
+}
+
+.book-part li {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.related-books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--space-5);
+  margin: var(--space-6) 0;
+}
+
+.related-book {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+.related-book:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-warm);
+}
+
+.related-book h3 {
+  font-size: 1.12rem;
+  margin: 0;
+}
+
+.related-book p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0 0 0.5rem;
+}
+
+.related-book .text-link {
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+.featured-article-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: var(--space-4);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 780px) {
+  .featured-book {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding: var(--space-6);
+  }
+
+  .featured-book-cover {
+    max-width: 210px;
+  }
+
+  .featured-book-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .detail-cover.detail-cover-featured {
+    max-height: 440px;
+    width: min(72%, 300px);
+  }
+
+  .book-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .book-cta-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .featured-book-cover {
+    max-width: 170px;
+  }
+
+  .detail-cover.detail-cover-featured {
+    max-height: 380px;
+    width: min(76%, 260px);
+  }
+
+  .btn-lg {
+    padding: 0.95rem 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .featured-article-links {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
 }

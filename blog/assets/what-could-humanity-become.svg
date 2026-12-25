@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="A luminous circular city plan with green neighbourhoods, copper radial routes, and a network of connected settlements — a design hypothesis for a civilisation organised around life.">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="78%">
+      <stop offset="0%" stop-color="#10201e"/>
+      <stop offset="46%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#07080d"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5e6cf" stop-opacity="0.98"/>
+      <stop offset="30%" stop-color="#d9a06b" stop-opacity="0.62"/>
+      <stop offset="70%" stop-color="#14b8a6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#d9a06b" stop-opacity="0.78"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="soft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Bioregional horizon lines -->
+  <g stroke="#14b8a6" stroke-width="1" opacity="0.12" fill="none">
+    <path d="M 0 470 C 180 430 300 490 470 462 C 640 434 760 486 940 456 C 1050 438 1130 456 1200 442"/>
+    <path d="M 0 512 C 200 476 320 530 500 500 C 680 470 800 524 980 494 C 1080 478 1140 490 1200 480"/>
+    <path d="M 0 556 C 220 524 340 570 520 544 C 700 518 840 566 1000 538 C 1090 522 1150 534 1200 524"/>
+  </g>
+
+  <!-- Main settlement: concentric plan -->
+  <circle cx="520" cy="315" r="228" fill="url(#sun)" opacity="0.5" filter="url(#soft)"/>
+  <g fill="none">
+    <circle cx="520" cy="315" r="228" stroke="url(#ring)" stroke-width="1.6" opacity="0.62"/>
+    <circle cx="520" cy="315" r="188" stroke="#14b8a6" stroke-width="1.2" opacity="0.52" stroke-dasharray="2 7"/>
+    <circle cx="520" cy="315" r="148" stroke="#22d3ee" stroke-width="1.4" opacity="0.52"/>
+    <circle cx="520" cy="315" r="104" stroke="#d9a06b" stroke-width="1.3" opacity="0.58"/>
+    <circle cx="520" cy="315" r="58" stroke="#22d3ee" stroke-width="1.6" opacity="0.75"/>
+    <circle cx="520" cy="315" r="16" stroke="#f5e6cf" stroke-width="1.6" opacity="0.92"/>
+  </g>
+
+  <!-- Radial routes and green corridors -->
+  <g stroke="#d9a06b" stroke-width="1" opacity="0.34">
+    <line x1="520" y1="315" x2="520" y2="87"/>
+    <line x1="520" y1="315" x2="718" y2="201"/>
+    <line x1="520" y1="315" x2="718" y2="429"/>
+    <line x1="520" y1="315" x2="520" y2="543"/>
+    <line x1="520" y1="315" x2="322" y2="429"/>
+    <line x1="520" y1="315" x2="322" y2="201"/>
+    <line x1="520" y1="315" x2="404" y2="112"/>
+    <line x1="520" y1="315" x2="672" y2="142"/>
+  </g>
+  <g stroke="#14b8a6" stroke-width="5" opacity="0.22" stroke-linecap="round">
+    <path d="M 399 232 A 150 150 0 0 1 638 250"/>
+    <path d="M 638 386 A 150 150 0 0 1 400 398"/>
+    <path d="M 410 433 A 190 190 0 0 1 332 296"/>
+    <path d="M 330 204 A 190 190 0 0 1 690 204"/>
+  </g>
+
+  <!-- Neighbourhood nodes on the rings -->
+  <g filter="url(#glow)">
+    <g fill="#22d3ee">
+      <circle cx="520" cy="87" r="4.5"/>
+      <circle cx="718" cy="201" r="4.5"/>
+      <circle cx="718" cy="429" r="4.5"/>
+      <circle cx="520" cy="543" r="4.5"/>
+      <circle cx="322" cy="429" r="4.5"/>
+      <circle cx="322" cy="201" r="4.5"/>
+    </g>
+    <g fill="#5eead4">
+      <circle cx="650" cy="126" r="3.6"/>
+      <circle cx="728" cy="273" r="3.6"/>
+      <circle cx="668" cy="400" r="3.6"/>
+      <circle cx="468" cy="464" r="3.6"/>
+      <circle cx="310" cy="322" r="3.6"/>
+      <circle cx="370" cy="182" r="3.6"/>
+    </g>
+    <g fill="#d9a06b">
+      <circle cx="594" cy="228" r="3.4"/>
+      <circle cx="588" cy="401" r="3.4"/>
+      <circle cx="430" cy="366" r="3.4"/>
+      <circle cx="428" cy="262" r="3.4"/>
+    </g>
+  </g>
+
+  <!-- Central commons: learning, culture, research -->
+  <g fill="none" stroke="#f5e6cf" stroke-width="1.4" opacity="0.8">
+    <polygon points="520,270 559,293 559,337 520,360 481,337 481,293"/>
+    <circle cx="520" cy="315" r="5" fill="#f5e6cf" stroke="none" filter="url(#glow)"/>
+  </g>
+
+  <!-- Bioregional restoration: green fields and water lines -->
+  <g fill="#14b8a6" opacity="0.16">
+    <ellipse cx="900" cy="492" rx="150" ry="44"/>
+    <ellipse cx="170" cy="146" rx="120" ry="38"/>
+  </g>
+  <g fill="none" stroke="#5eead4" stroke-width="1" opacity="0.3">
+    <path d="M 760 498 C 820 484 880 500 940 486 C 990 474 1030 486 1072 478"/>
+    <path d="M 780 514 C 840 500 900 514 960 502"/>
+    <path d="M 60 150 C 116 138 174 154 232 142 C 272 134 302 142 330 136"/>
+    <path d="M 76 166 C 128 154 186 168 242 158"/>
+  </g>
+
+  <!-- Global Venus City Network: federated settlements -->
+  <g fill="none" stroke="#d9a06b" stroke-width="1.2" opacity="0.45">
+    <path d="M 760 230 C 850 150 940 160 1020 214" stroke-dasharray="5 8"/>
+    <path d="M 760 410 C 860 470 950 450 1040 398" stroke-dasharray="5 8"/>
+  </g>
+  <g filter="url(#glow)">
+    <circle cx="1040" cy="224" r="17" fill="none" stroke="#d9a06b" stroke-width="1.4" opacity="0.7"/>
+    <circle cx="1040" cy="224" r="5" fill="#d9a06b"/>
+    <circle cx="1056" cy="402" r="17" fill="none" stroke="#22d3ee" stroke-width="1.4" opacity="0.7"/>
+    <circle cx="1056" cy="402" r="5" fill="#22d3ee"/>
+    <circle cx="1010" cy="140" r="9" fill="none" stroke="#14b8a6" stroke-width="1.2" opacity="0.7"/>
+    <circle cx="1010" cy="140" r="3" fill="#5eead4"/>
+    <circle cx="1094" cy="484" r="9" fill="none" stroke="#d9a06b" stroke-width="1.2" opacity="0.7"/>
+    <circle cx="1094" cy="484" r="3" fill="#d9a06b"/>
+  </g>
+
+  <!-- Orbital arc of the wider bioregion -->
+  <path d="M 204 508 A 360 360 0 0 1 236 108" fill="none" stroke="#22d3ee" stroke-width="1" opacity="0.2" stroke-dasharray="2 12"/>
+  <path d="M 996 108 A 380 380 0 0 1 1080 520" fill="none" stroke="#d9a06b" stroke-width="1" opacity="0.2" stroke-dasharray="2 12"/>
+
+  <!-- Small coordinate ticks -->
+  <g stroke="#94a3b8" stroke-width="1" opacity="0.35">
+    <line x1="80" y1="80" x2="120" y2="80"/>
+    <line x1="80" y1="80" x2="80" y2="120"/>
+    <line x1="1120" y1="80" x2="1120" y2="120"/>
+    <line x1="1120" y1="80" x2="1080" y2="80"/>
+  </g>
+</svg>

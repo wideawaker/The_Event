@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="A circle of knowledge broken into isolated shards drifting apart, crossed by a thin blade of light — the fragmentation of understanding under excessive specialisation.">
+  <defs>
+    <radialGradient id="bg" cx="42%" cy="48%" r="78%">
+      <stop offset="0%" stop-color="#101a2a"/>
+      <stop offset="52%" stop-color="#0b1021"/>
+      <stop offset="100%" stop-color="#07070b"/>
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blade" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#67e8f9" stop-opacity="0.9"/>
+      <stop offset="52%" stop-color="#f5f1e8" stop-opacity="1"/>
+      <stop offset="68%" stop-color="#d9a06b" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#d9a06b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shardA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="shardB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f1e8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="shardC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d9a06b" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#b87333" stop-opacity="0.14"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="soft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Faint whole that the fragments no longer form -->
+  <circle cx="520" cy="315" r="212" fill="url(#core)" filter="url(#soft)"/>
+  <circle cx="520" cy="315" r="212" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 10" opacity="0.28"/>
+
+  <!-- Faint links that once held the knowledge together -->
+  <g stroke="#22d3ee" stroke-width="1" opacity="0.16">
+    <line x1="520" y1="315" x2="330" y2="170"/>
+    <line x1="520" y1="315" x2="376" y2="470"/>
+    <line x1="520" y1="315" x2="650" y2="500"/>
+    <line x1="520" y1="315" x2="690" y2="150"/>
+    <line x1="520" y1="315" x2="240" y2="330"/>
+    <line x1="520" y1="315" x2="790" y2="320"/>
+    <line x1="520" y1="315" x2="540" y2="90"/>
+  </g>
+
+  <!-- Disciplines as separated shards, drifting outward -->
+  <g stroke-width="1.4">
+    <polygon points="300,128 372,104 394,164 338,206 286,178" fill="url(#shardA)" opacity="0.78"/>
+    <polygon points="438,66 506,44 522,102 476,150 424,118" fill="url(#shardB)" opacity="0.62"/>
+    <polygon points="590,84 664,72 690,128 638,176 580,142" fill="url(#shardC)" opacity="0.72"/>
+    <polygon points="742,140 812,152 820,216 762,244 716,200" fill="url(#shardA)" opacity="0.6"/>
+    <polygon points="204,262 274,238 304,296 262,348 196,330" fill="url(#shardB)" opacity="0.56"/>
+    <polygon points="812,306 886,292 910,352 858,394 802,368" fill="url(#shardC)" opacity="0.55"/>
+    <polygon points="158,414 230,398 262,454 224,500 160,478" fill="url(#shardA)" opacity="0.56"/>
+    <polygon points="300,486 376,468 406,526 360,568 296,548" fill="url(#shardC)" opacity="0.62"/>
+    <polygon points="464,502 532,478 566,532 524,578 462,558" fill="url(#shardB)" opacity="0.58"/>
+    <polygon points="628,474 696,484 712,542 654,570 610,532" fill="url(#shardA)" opacity="0.62"/>
+    <polygon points="756,430 816,446 800,508 746,516 720,470" fill="url(#shardB)" opacity="0.45"/>
+    <!-- Small splinters between the larger pieces -->
+    <polygon points="404,256 436,246 444,282 414,300 392,282" fill="#22d3ee" opacity="0.42"/>
+    <polygon points="592,216 628,208 636,246 604,264 580,244" fill="#d9a06b" opacity="0.5"/>
+    <polygon points="556,388 590,376 604,412 574,436 546,418" fill="#f5f1e8" opacity="0.32"/>
+    <polygon points="418,388 452,374 470,408 440,436 410,418" fill="#14b8a6" opacity="0.48"/>
+  </g>
+
+  <!-- The blade of narrow intelligence crossing the field -->
+  <line x1="120" y1="560" x2="1080" y2="80" stroke="url(#blade)" stroke-width="2.2" filter="url(#glow)"/>
+  <line x1="120" y1="560" x2="1080" y2="80" stroke="#f5f1e8" stroke-width="0.7" opacity="0.55"/>
+
+  <!-- Expert nodes on the blade: deep, bright, and disconnected -->
+  <g filter="url(#glow)">
+    <circle cx="342" cy="444" r="5" fill="#22d3ee"/>
+    <circle cx="560" cy="328" r="6" fill="#f5f1e8"/>
+    <circle cx="788" cy="212" r="5" fill="#d9a06b"/>
+  </g>
+  <g fill="none" stroke="#94a3b8" stroke-width="1" opacity="0.35">
+    <circle cx="342" cy="444" r="16"/>
+    <circle cx="560" cy="328" r="18"/>
+    <circle cx="788" cy="212" r="16"/>
+  </g>
+
+  <!-- Right field: an integrator's emergent connections -->
+  <g stroke="#d9a06b" stroke-width="1" opacity="0.36" fill="none">
+    <path d="M 980 180 L 1050 248 L 1012 330 L 1084 390 L 1020 466"/>
+    <path d="M 980 180 L 1012 330 L 1050 248 L 1084 390"/>
+    <path d="M 1012 330 L 1020 466"/>
+  </g>
+  <g fill="#d9a06b" opacity="0.82" filter="url(#glow)">
+    <circle cx="980" cy="180" r="4"/>
+    <circle cx="1050" cy="248" r="4"/>
+    <circle cx="1012" cy="330" r="5.5"/>
+    <circle cx="1084" cy="390" r="4"/>
+    <circle cx="1020" cy="466" r="4"/>
+  </g>
+  <circle cx="1012" cy="330" r="30" fill="none" stroke="#d9a06b" stroke-width="1" opacity="0.32"/>
+  <circle cx="1012" cy="330" r="54" fill="none" stroke="#d9a06b" stroke-width="1" stroke-dasharray="3 9" opacity="0.22"/>
+</svg>
